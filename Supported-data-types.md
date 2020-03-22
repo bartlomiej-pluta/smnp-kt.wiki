@@ -130,15 +130,36 @@ println(myList.contains(1));     # true
 println(myList.contains(2));     # false
 ```
 
+Lists that contain only `note`, `int` and `string` values (`list<note, int, string>`) are commonly used as _staff_ - collection of notes (represented by `note`), rests (represented by `int`) and commands (included into `string`) and can be played via one of available audio engines. Because of that, SMNP language introduces so-called _staff construction_ which allows user to easily type staff items, like notes and rests. 
+_Staff construction_ begins with dollar-sign (`$`) which represents the clef at the beginning of real staff.
+At the end of the staff there is double-pipe (`||`) sign placed. In contrast to regular lists, items aren't separated by comma, just by one whitespace at least. Items can be arbitrary split to small chunks called _measures_, that are delimited by pipe (`|`) sign. At the beginning of every _measure_, user can place _time signature_ which consists of two integers and slash character between them (i.e. `4/4`). From the _time signature_ on, all notes' and rests' durations in each measure must meet the _time signature_ and SMNP evaluator will throw exception if this condition is not meet.
+
+**Note**: apart from the special syntax, _staff construction_ is evaluated to **regular lists**.
+
+Example:
+```
+x = $ @a    @g    @b  @a  @g  @a  @f:2 @d:2 2 | @c @d @f @g  @a   @f   @g:2 @g:2 2 |
+      @a    @g    @b  @a  @g  @a  @f:2 @d:2 2 | @c @d @f @g  @f   @e   @d:2 @d:2 2 |
+      @d5:2 @d5:2 @c5 @c5 @d5 @d5 @a:2 @a:2 2 | @f @g @a @c5 @a:2 @a:2 1           |
+      @d5:2 @d5:2 @c5 @c5 @d5 @d5 @a:2 @a:2 2 | @f @g @a @f  @e:2 @d:2 2           ||;
+
+# Staff constructions are nothing but lists
+x = $ 4/4 @e @e @f @g | @g @f @e @d | @c @c @d @e | @e:4d @d:8 @d 4 ||;
+y = [@e, @e, @f, @g, @g, @f, @e, @d, @c, @c, @d, @e, @e:4d, @d:8, @d, 4];
+
+println(typeOf(x)); # list 
+println(x == y);    # true
+```
+
 ### Properties
 * `size: int` - a number of elements in list
 
 ## `map`
 `map` is unordered container able to store pairs key-value with different
 types of both key and value.
-Syntactically map is a set of pairs key-value separated with comma (`,`) and placed
+Syntactically map is a set of key-value pairs comma-separated (`,`) and placed
 between braces (`{` and `}`). Single key-value pair is created from two items
-separated with arrow operator `->`. Similarly to lists, maps can also be nested.
+separated with arrow operator (`->`). Similarly to lists, maps can also be nested.
 Keys of course must be unique for single map object.
 Even though value of pair can be arbitrary expression, key
 should be explicit literal, like `int`, `note`, `bool`, and `string`.
