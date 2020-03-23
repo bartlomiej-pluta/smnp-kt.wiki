@@ -1,3 +1,7 @@
+**S**imple **M**usic **N**otation **P**rocessor
+* [[Home]]
+* [[Getting started]]
+
 SMNP Language Reference
 * [[About SMNP Language]]
 * [[Import statement]]
