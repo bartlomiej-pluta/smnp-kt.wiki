@@ -6,7 +6,7 @@
 ## `list.flatten()`
 ## `list.contains(value)`
 ## `list.indexOf(value)`
-## `list.join(separator: string = ", :)`
+## `list.join(separator: string = ", ")`
 ## `list.isEmpty()`
 ## `list.isNotEmpty()`
 ## `list.dropIndex(index: int)`
