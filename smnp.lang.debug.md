@@ -1,0 +1,2 @@
+# Functions
+## `stacktrace(printScopes: bool)`
