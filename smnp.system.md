@@ -1,3 +1,3 @@
 # Functions
-## `exit(exitCode: int)`
+## `exit(exitCode: int = 0)`
 ## `sleep(milli: int)`
