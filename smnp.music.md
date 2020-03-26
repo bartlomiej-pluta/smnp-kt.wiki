@@ -121,4 +121,4 @@ Returns a copy of the note with given fully qualified duration (see [smnp.lang::
 Returns a transposed by given value copy of the note.
 
 ## `note.toInt()`
-Returns string representation of the note.
+Returns integer representation of the note's pitch and value. The integer representation is described here: [smnp.music::noteFromInt](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.music#notefromintintpitch-int-duration-int-dot-bool)
