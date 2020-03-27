@@ -51,4 +51,4 @@ plot({ title -> "Example plot", output -> "myFile", format -> "pdf" },
 ```
 fft(signal: list<int, float>)
 ```
-Returns a signal passed through FFT/radix-2 algorithm as a list of floats.
+Returns a signal passed through _FFT/radix-2_ algorithm as a list of floats.
