@@ -1,3 +1,9 @@
 # Functions
-## `wait(noiseThreshold: int, silenceThreshold: int)`
-## `micLevel()`
+## wait
+```
+wait(noiseThreshold: int, silenceThreshold: int)
+```
+## micLevel
+```
+micLevel()
+```
