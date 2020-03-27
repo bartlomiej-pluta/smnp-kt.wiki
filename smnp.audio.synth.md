@@ -79,6 +79,22 @@ synth(notes)
 the code will play following notes: 
 ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/starwars.png)
 
+### Ties
+Notes can be tied using `+` (plus) operator between `note` and `int`. This allows you to achieve arbitrary duration of note that you can meet in regular music sheets.
+
+Example:
+```
+x = @c + 8;
+println(x == @c:4d);        # true
+
+x = @c + 8 + 8;
+println(x == @c:2);         # true
+
+notes = $ @c:2 @c5:2 + 2 @h:2 + 2 @a:2 @a @f @g:2 ||;
+
+println(@c + 4 + 8 + 16);   # todo
+```
+
 # Functions
 ## wave
 ```
