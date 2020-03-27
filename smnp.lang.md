@@ -20,7 +20,7 @@ println(y);         # 3
 
 ## Note
 ```
-Note(pitch: string, octave: int, duration: int, dot: bool)                         #1
+Note(pitch: string, octave: int, duration: int, dot: bool)               #1
 Note(pitch: string, octave: int, durNumerator: int, durDenominator: int) #2
 ```
 Creates new `note` with given parameters.
