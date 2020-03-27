@@ -26,11 +26,14 @@ Note(pitch: string, octave: int, durNumerator: int, durDenominator: int) #2
 Creates new `note` with given parameters.
 
 #### Arguments
+##### Common for #1 and #2
 * `pitch` - the pitch of note. Available values: `C, Cb, C#, D, Db, D#, E, ...`
 * `octave` - the octave of note
-* `duration` (`#1`) - the denominator of fraction that determines the duration of note: `1 = whole, 2 = half, 4 = quarter, ...`
-* `dot` (`#1`) - an optional dot which extends the note duration by half of its value
-* `durNumerator ` (`#2`) - together with `durDenominator ` determines the total duration of note:
+##### #1
+* `duration` - the denominator of fraction that determines the duration of note: `1 = whole, 2 = half, 4 = quarter, ...`
+* `dot` - an optional dot which extends the note duration by half of its value
+##### #2
+* `durNumerator` - together with `durDenominator ` determines the total duration of note:
 ```
 When: 
 durNumerator == durDenominator -> whole note
@@ -38,7 +41,7 @@ durNumerator == 0.5 * durDenominator -> half note
 durNumerator == 0.25 * durDenominator -> quarter note
 ...
 ```
-* `durDenominator ` (`#2`) - as above
+* `durDenominator` - as above
 
 #### Example
 ```
@@ -108,7 +111,7 @@ x = "hello";
 println(x.charAt(1));    # e
 ```
 
-## <any>.toString
+## \<any\>.toString
 ```
 <any>.toString()
 ```
