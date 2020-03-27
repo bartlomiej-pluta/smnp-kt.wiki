@@ -6,7 +6,7 @@ The reference is based on [Synthesising module documentation](https://github.com
 ## Synthesising process
 Synthesising process consists of two stages: compiling notes and playing wave. Depending on your needs the stages can be performed separately in different functions or merged to just one call.
 
-First of all you need to compile notes in order to have wave (which is of `list<int>` type) using [smnp.audio.sync::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function. Then already compiled wave can be finally synthesised with [smnp.audio.synth::synth](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#synth) function.
+First of all you need to compile notes in order to have wave (which is of `list<int>` type) using [[smnp.audio.sync#wave]] function. Then already compiled wave can be finally synthesised with [[smnp.audio.synth#synth]] function.
 
 ```
 notes = [@c, @d, @e, @f];
@@ -47,7 +47,7 @@ This code will play following notes:
 ### Polyphony
 You can have as many note staffs as you want and you are still able to merge them to one wave, that can be played later.
 
-Both [smnp.audio.sync::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function and [smnp.audio.sync::synth](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#synth) function accept multiple lists of notes as arguments. If you pass more than one list, all of them will be merged and normalised to achieve polyphonic effect.
+Both [[smnp.audio.sync#wave]] function and [[smnp.audio.sync#synth]] function accept multiple lists of notes as arguments. If you pass more than one list, all of them will be merged and normalised to achieve polyphonic effect.
 
 Let's say you have following voices:
 * ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/twinkle1.png)
@@ -68,7 +68,7 @@ The result is:
 ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/twinkle3.png)
 
 ### Tuplets
-Tuplets can be achieved with [[smtp.music#tuplet]] function (and its derivatives, like [[smnp.music#triplet]] and [[smnp.music#quintuplet]].
+Tuplets can be achieved with [[smnp.music#tuplet]] function (and its derivatives, like [[smnp.music#triplet]] and [[smnp.music#quintuplet]].
 
 Example:
 notes = $ 4/4 @g:2 @d5:2 | triplet(@c5:8, @h:8, @a:8) @g5:2 @d5 ||;
