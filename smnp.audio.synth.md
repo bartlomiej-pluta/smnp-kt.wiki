@@ -6,7 +6,7 @@ The reference is based on [Synthesising module documentation](https://github.com
 ## Synthesising process
 Synthesising process consists of two stages: compiling notes and playing wave. Depending on your needs the stages can be performed separately in different functions or merged to just one call.
 
-First of all you need to compile notes in order to have wave (which is of `list<int>` type) using [[smnp.audio.sync#wave]] function. Then already compiled wave can be finally synthesised with [[smnp.audio.synth#synth]] function.
+First of all you need to compile notes in order to have wave (which is of `list<int>` type) using [[smnp.audio.synth#wave]] function. Then already compiled wave can be finally synthesised with [[smnp.audio.synth#synth]] function.
 
 ```
 notes = [@c, @d, @e, @f];
@@ -47,7 +47,7 @@ This code will play following notes:
 ### Polyphony
 You can have as many note staffs as you want and you are still able to merge them to one wave, that can be played later.
 
-Both [[smnp.audio.sync#wave]] function and [[smnp.audio.sync#synth]] function accept multiple lists of notes as arguments. If you pass more than one list, all of them will be merged and normalised to achieve polyphonic effect.
+Both [[smnp.audio.synth#wave]] function and [[smnp.audio.synth#synth]] function accept multiple lists of notes as arguments. If you pass more than one list, all of them will be merged and normalised to achieve polyphonic effect.
 
 Let's say you have following voices:
 * ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/twinkle1.png)
