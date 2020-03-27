@@ -20,32 +20,17 @@ println(y);         # 3
 
 ## Note
 ```
-Note(pitch: string, octave: int, duration: int, dot: bool)
+Note(pitch: string, octave: int, duration: int, dot: bool)                         #1
+Note(pitch: string, octave: int, durationNumerator: int, durationDenominator: int) #2
 ```
 Creates new `note` with given parameters.
 
 #### Arguments
 * `pitch` - the pitch of note. Available values: `C, Cb, C#, D, Db, D#, E, ...`
 * `octave` - the octave of note
-* `duration` - the denominator of fraction that determines the duration of note: `1 = whole, 2 = half, 4 = quarter, ...`
-* `dot` - an optional dot which extends the note duration by half of its value
-
-#### Example
-```
-x = Note("Eb", 3, 16, true);
-println(x == @Eb3:16d);        # true
-```
-
-## Note
-```
-Note(pitch: string, octave: int, durationNumerator: int, durationDenominator: int)
-```
-Creates new `note` with given parameters.
-
-#### Arguments
-* `pitch` - the pitch of note. Available values: `C, Cb, C#, D, Db, D#, E, ...`
-* `octave` - the octave of note
-* `durationNumerator` - together with `durationDenominator` determines the total duration of note:
+* `duration` (`#1`) - the denominator of fraction that determines the duration of note: `1 = whole, 2 = half, 4 = quarter, ...`
+* `dot` (`#1`) - an optional dot which extends the note duration by half of its value
+* `durationNumerator` (`#2`) - together with `durationDenominator` determines the total duration of note:
 ```
 When: 
 durationNumerator == durationDenominator -> whole note
@@ -53,12 +38,14 @@ durationNumerator == 0.5 * durationDenominator -> half note
 durationNumerator == 0.25 * durationDenominator -> quarter note
 ...
 ```
-* `durationDenominator` - as above
+* `durationDenominator` (`#2`) - as above
 
 #### Example
 ```
-x = Note("Eb", 3, 3, 32);
+x = Note("Eb", 3, 16, true);
+y = Note("Eb", 3, 3, 32);
 println(x == @Eb3:16d);        # true
+println(y == @Eb3:16d);        # true
 ```
 
 # Functions
