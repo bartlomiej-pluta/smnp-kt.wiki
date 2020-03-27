@@ -71,8 +71,10 @@ The result is:
 Tuplets can be achieved with [[smnp.music#tuplet]] function (and its derivatives, like [[smnp.music#triplet]] and [[smnp.music#quintuplet]].
 
 Example:
+```
 notes = $ 4/4 @g:2 @d5:2 | triplet(@c5:8, @h:8, @a:8) @g5:2 @d5 ||;
 synth(notes)
+```
 
 the code will play following notes: 
 ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/starwars.png)
