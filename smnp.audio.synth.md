@@ -43,6 +43,32 @@ synth(notes);
 ```
 This code will play following notes: 
 ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/cd4fga8c.png)
+
+### Polyphony
+You can have as many note staffs as you want and you are still able to merge them to one wave, that can be played later.
+
+Both [smnp.audio.sync::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function and [smnp.audio.sync::synth](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#synth) function accept multiple lists of notes as arguments. If you pass more than one list, all of them will be merged and normalised to achieve polyphonic effect.
+
+Let's say you have following voices:
+* ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/twinkle1.png)
+* ![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/twinkle2.png)
+
+Notes above can be merged to one wave, as follows:
+```
+twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
+twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
+twinkle = wave(twinkle1, twinkle2);
+synth(twinkle);
+
+# or just
+synth(twinkle1, twinkle2);
+```
+
+The result is: 
+![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/twinkle3.png)
+
+
+
 # Functions
 ## wave
 ```
