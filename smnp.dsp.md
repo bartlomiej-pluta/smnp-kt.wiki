@@ -1,16 +1,16 @@
 # Functions
-## `plot(...signals: list<int, float>)`
-Plots given lists as individual signals.
-
-### Example
+## plot
 ```
-plot(fft(wave([@F#])));
+plot(...signals: list<int, float>)                     #1
+plot(config: map<string><>, ...signals: map<string><>) #2
 ```
+Plots given lists as individual signals (`#1`).
+Plots given signals using global config map and individual maps with series (`#2`).
 
-## `plot(config: map<string><>, ...signals: map<string><>)`
-Plots given signals using global config map and individual maps with series.
-
-### Arguments
+#### Arguments
+##### #1
+* `signals` - series to be plotted
+##### #2
 * `config` - global config map, which includes following keys (all of them are optional):
 
 | KEY     | TYPE     | VALUE                                                                | DEFAULT |
@@ -36,8 +36,10 @@ Available formats:
 | y | `list<int, float>` | The data to be plotted.                                       | Yes       | -        |
 | x | `list<int, float>` | The X series (horizontal axis).                               | No    | 0, 1, 2, ... |
 
-### Example
+#### Example
 ```
+plot(fft(wave([@F#])));
+
 plot({ title -> "Example plot", output -> "myFile", format -> "pdf" },
  { name -> "C", y -> wave([@C:32]) },
  { name -> "D", y -> wave([@D:32]) },
@@ -45,5 +47,8 @@ plot({ title -> "Example plot", output -> "myFile", format -> "pdf" },
 );
 ```
 
-## `fft(signal: list<int, float>)`
+## fft
+```
+fft(signal: list<int, float>)
+```
 Returns a signal passed through FFT/radix-2 algorithm as a list of floats.
