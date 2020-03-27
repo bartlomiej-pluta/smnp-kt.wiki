@@ -21,7 +21,7 @@ println(y);         # 3
 ## Note
 ```
 Note(pitch: string, octave: int, duration: int, dot: bool)                         #1
-Note(pitch: string, octave: int, durationNumerator: int, durationDenominator: int) #2
+Note(pitch: string, octave: int, durNumerator: int, durDenominator: int) #2
 ```
 Creates new `note` with given parameters.
 
@@ -30,15 +30,15 @@ Creates new `note` with given parameters.
 * `octave` - the octave of note
 * `duration` (`#1`) - the denominator of fraction that determines the duration of note: `1 = whole, 2 = half, 4 = quarter, ...`
 * `dot` (`#1`) - an optional dot which extends the note duration by half of its value
-* `durationNumerator` (`#2`) - together with `durationDenominator` determines the total duration of note:
+* `durNumerator ` (`#2`) - together with `durDenominator ` determines the total duration of note:
 ```
 When: 
-durationNumerator == durationDenominator -> whole note
-durationNumerator == 0.5 * durationDenominator -> half note
-durationNumerator == 0.25 * durationDenominator -> quarter note
+durNumerator == durDenominator -> whole note
+durNumerator == 0.5 * durDenominator -> half note
+durNumerator == 0.25 * durDenominator -> quarter note
 ...
 ```
-* `durationDenominator` (`#2`) - as above
+* `durDenominator ` (`#2`) - as above
 
 #### Example
 ```
