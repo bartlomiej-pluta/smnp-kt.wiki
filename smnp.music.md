@@ -1,5 +1,9 @@
 # Functions
-## `noteFromInt(intPitch: int, duration: int, dot: bool)`
+## noteFromInt
+```
+noteFromInt(intPitch: int, duration: int, dot: bool)         #1
+noteFromInt(intPitch: int, numerator: int, denominator: int) #2
+```
 Creates a note with given duration (including or not the dot) basing on passed `intRepr` value. The `intRepr` is a number representation of note's octave and pitch. It is computed using following algorithm:
 1. map available pitches to `integer`:
 ```
@@ -29,13 +33,12 @@ For example:
 ```
 
 Note, that the `intRepr` depends only on pitch and octave. Note duration doesn't have any effect on the `intRepr` value. That's why the function accepts also duration-related arguments.
+The function support both method of providing the duration of note: simple duration with optional note (`#1`) and fully qualified duration (`#2`). See [smnp.lang::Note](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.lang#Note) to find out more.
 
-## `noteFromInt(intPitch: int, numerator: int, denominator: int)`
-Works similarly to `noteFromInt(intPitch: int, duration: int, dot: bool)`, however instead of determining note duration on `duration` and `dot` values, it enables you to provide a fully qualified duration as a fraction.
-
-See [smnp.lang::Note](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.lang#notepitch-string-octave-int-durationnumerator-int-durationdenominator-int) to find out more.
-
-## `range(begin: note, end: note, filter: string = "all", duration: int = 4, dot: bool = false)`
+## range
+```
+range(begin: note, end: note, filter: string = "all", duration: int = 4, dot: bool = false)
+```
 Returns a list contained of notes from begin (inclusive) to end (inclusive) with given duration (and optional dot).
 
 This function also allows you to filter output notes using one of following values as a `filter` argument:
@@ -43,20 +46,24 @@ This function also allows you to filter output notes using one of following valu
 * `chromatic` - returns only chromatic notes (C#, D#, F#, ...)
 * `all` - returns all notes (C, C#, D, D#, ...)
 
-### Example
+#### Example
 ```
 println(range(@g3, @g) == [@g3, @g#3, @a3, @b3, @h3, @c, @c#, @d, @d#, @e, @f, @f#, @g]);   # true
 println(range(@c, @c5, "diatonic") == [@c, @d, @e, @f, @g, @a, @h, @c5]);                   # true
 println(range(@d5, @a5, "chromatic") == [@d#5, @f#5, @g#5]);                                # true
 ```
 
-## `transpose(value: int, ...notes: <note, int, string>)`
+## transpose
+```
+transpose(value: int, ...notes: <note, int, string>)
+transpose(value: int, notes: list<note, int, string>)
+```
 Transposes provided notes by given value which is a number of semitones. Integers and strings are ignored.
 
-## `transpose(value: int, notes: list<note, int, string>)`
-Transposes provided notes by given value which is a number of semitones. Integers and strings are ignored.
-
-## `tuplet(sub: int, ...notes: note)`
+## tuplet 
+```
+tuplet(sub: int, ...notes: note)
+```
 Returns given tuplet of provided notes as list.
 The `sub` argument determines how many notes are supposed to be replaced by the tuplet at the regular measure.
 For example, for:
@@ -68,17 +75,26 @@ triplet = tuplet(2, @c, @d, @e);
 quintuplet = tuplet(4, @c, @d, @e, @f, @g);
 ```
 
-## `triplet(a: note, b: note, c: note)`
+## triplet
+```
+triplet(a: note, b: note, c: note)
+```
 Returns `tuplet(2, a, b, c)`.
 
-## `quintuplet(a: note, b: note, c: note, d: note, e: note)`
+## quintuplet
+```
+quintuplet(a: note, b: note, c: note, d: note, e: note)
+```
 Returns `tuplet(4, a, b, c, d, e)`.
 
-## `semitones(...notes: <note, int, string>)`
-## `semitones(staff: list<note, int, string>)`
+## semitones
+```
+semitones(...notes: <note, int, string>)
+semitones(staff: list<note, int, string>)
+```
 Returns a list of numbers of semitones between provided notes. The list is initially filtered against integers and strings, so the input list should have at least 2 notes.
 
-### Example
+#### Example
 ```
 a = semitones(@c, @g);
 b = semitones(@c, @d, @e, @f);
@@ -93,11 +109,14 @@ println(d); # [[2, 2, 1]]
 println(e); # [7]
 ```
 
-## `transposeTo(target: note, ...notes: <note, int, string>)`
-## `transposeTo(target: note, staff: list<note, int, string>)`
+## transposeTo
+```
+transposeTo(target: note, ...notes: <note, int, string>)
+transposeTo(target: note, staff: list<note, int, string>)
+```
 Transposes provided notes to given target, so that the first of transposed notes will be equal to target. Integers and strings are ignored.
 
-### Example
+#### Example
 ```
 cMajorScale = range(@c, @c5, "diatonic");
 aMajorScale = transposeTo(@a, cMajorScale);
@@ -108,17 +127,27 @@ println(d5MajorScale == [@d5, @e5, @f#5, @g5, @a5, @h5, @c#6, @d6]);    # true
 ```
 
 # Methods
-## `note.withOctave(octave: int)`
+## note.withOctave
+```
+note.withOctave(octave: int)
+```
 Returns a copy of the note with given octave.
 
-## `note.withDuration(duration: int)`
-Returns a copy of the note with given duration.
+## note.withDuration
+```
+note.withDuration(duration: int)
+note.withDuration(numerator: int, denominator: int)
+```
+Returns a copy of the note with given note using both supported ways: the simple one (with duration and optional dot) and fully qualified one (see [smnp.lang::Note](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.lang#notepitch-string-octave-int-durationnumerator-int-durationdenominator-int) to find out more).
 
-## `note.withDuration(numerator: int, denominator: int)`
-Returns a copy of the note with given fully qualified duration (see [smnp.lang::Note](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.lang#notepitch-string-octave-int-durationnumerator-int-durationdenominator-int) to find out more).
-
-## `note.transpose(value: int)`
+## note.transpose
+```
+note.transpose(value: int)
+```
 Returns a transposed by given value copy of the note.
 
-## `note.toInt()`
-Returns integer representation of the note's pitch and value. The integer representation is described here: [smnp.music::noteFromInt](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.music#notefromintintpitch-int-duration-int-dot-bool)
+## note.toInt
+```
+note.toInt()
+```
+Returns integer representation of the note's pitch and value. The integer representation is described here: [smnp.music::noteFromInt](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.music#noteFromInt)
