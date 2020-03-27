@@ -1,3 +1,48 @@
+The `smtp.audio.synth` module is an equivalent of [Synthesising module](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor#synthesising-module) of Python-based _SMNP_ implementation and simply allows you to synthesise your custom sound starting with pure sine waves. It can be achieved by specifying an overtones and applying desired envelope to result signal. The sounds can be combined horizontally (to create melody) and vertically (to create harmony/chords). Eventually, it allows you toy compose a complete, polyphonic music pieces.
+
+# Reference
+The reference is based on [Synthesising module documentation](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor#synthesising-module) with slight changes that reflect improves and modifications in Kotlin-based SMNP implementation.
+
+## Synthesising process
+Synthesising process consists of two stages: compiling notes and playing wave. Depending on your needs the stages can be performed separately in different functions or merged to just one call.
+
+First of all you need to compile notes in order to have wave (which is of `list<int>` type) using [smnp.audio.sync::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function. Then already compiled wave can be finally synthesised with [smnp.audio.synth::synth](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#synth) function.
+
+```
+notes = [@c, @d, @e, @f];
+compiledWave = wave(notes);
+synth(compiledWave);
+```
+Above code is really simple, so you can get rid of wave function invocation and pass notes directly to synth function:
+```
+synth([@c, @d, @e, @f]);
+```
+Or even use a new, _staff construction_ syntax:
+```
+synth($ 4/4 @c @d @e @f ||);
+```
+![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/cdef.png)
+
+### Rests
+Rest is nothing but integer placed among the notes. Value of number determines rest's length and works similar to duration part of note literal. For example:
+* `1` - whole rest
+* `2` - half rest
+* `4` - quarter rest
+* `8` - eighth rest
+* `16` - sixteenth rest
+* `32` - thirty-second rest
+* `64` - sixty-fourth rest
+* etc.
+
+As long as rests are represented as integers, they don't supports dots which make them longer with half of value, however you dot can be specified as another rest with half value of previous one, for example: dotted half pause = `[2, 4]`.
+
+Example of using rests:
+```
+notes = $ 4/4 @c @d 4 @ | @g @a 4, @c5 ||;
+synth(notes);
+```
+This code will play following notes: 
+![](https://github.com/bartlomiej-pluta/Simple-Music-Notation-Processor/blob/master/img/notes/cd4fga8c.png)
 # Functions
 ## wave
 ```
