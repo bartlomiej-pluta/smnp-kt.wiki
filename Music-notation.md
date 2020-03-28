@@ -1,13 +1,13 @@
 The main purpose of SMNP, as the name stands for, is to enable you to write music sheets using simple and readable notation.
 To achieve that, SMNP introduces special constructions at the syntax level, that are not known in other, general purpose programming language, like note literal or staff construction, along with base operations that can be applied on these items.
 
-The music notation is designed to be universal across vary number of services that can consume it in order to produce some results. So far, this services includes only two audio engines: MIDI engine ([[smnp.audio.midi]]) and Synthetiser engine ([[smnp.audio.synth]]), however, it is not unlikely to not introduce some new audio services being able to consume music notes.
+The music notation is designed to be universal across vary number of services that can consume it in order to produce some results. So far, this services includes only two audio engines: MIDI engine ([[smnp.audio.midi]]) and Synthesizer engine ([[smnp.audio.synth]]), however, it is not unlikely to not introduce some new audio services being able to consume music notes.
 
 # Note literal
 Note literal is a syntax construction that is enough to represent a single note, including its pitch, octave and duration.
 This syntax is totally covered in [[Supported data types#note]] section, so in case of any doubts, please refer to this document.
 
-The base note literal consists of `@` tag and pitch (which is case insensitive).
+The base note literal consists of `@` tag and pitch (which is case-insensitive).
 
 Example:
 ```
@@ -50,7 +50,7 @@ Examples:
 ```
 
 # Staff
-The staff is a container for notes, rests and commands (meta instructions) that are very enough to compose music. In SMNP environment, the staff is always of the `list<note, int, string>` type, so it is the list consisted of notes, integers (which acts as a rests) and strings (which acts as a commands).
+The staff is a container for notes, rests and commands (meta instructions) that are very enough to compose music. In SMNP environment, the staff is always of the `list<note, int, string>` type, so it is the list consisted of notes, integers (which acts as rests) and strings (which acts as commands).
 
 Example:
 ```
@@ -59,14 +59,14 @@ C = [@c, @d, @e, @f];
 The code results in following notes:
 [[notes/cdef.svg]]
 
-You can also use _staff construction_ syntax which is a special way to construct a lists of notes, integers and strings and allows you to keep correct time signature of inserted notes. Find out more about _staff construction_ at the [[Supported data types#list]] section.
+You can also use _staff construction_ syntax which is a special way to construct a list of notes, integers and strings and allows you to keep correct time signature of inserted notes. Find out more about _staff construction_ at the [[Supported data types#list]] section.
 ```
 C = $ 4/4 @c @d @e @f ||;
 ```
 
 Note, that only notes and integers (rests) are used to evaluate time signature of the measure. Strings acting as a command have no duration and are just ignored in process of evaluating the total duration of measure.
 
-## Rests
+### Rests
 Rest is nothing but integer placed among the notes. Value of number determines rest's length and works similar to duration part of note literal. For example:
 * `1` - whole rest
 * `2` - half rest
@@ -77,7 +77,7 @@ Rest is nothing but integer placed among the notes. Value of number determines r
 * `64` - sixty-fourth rest
 * etc.
 
-As long as rests are represented as integers, they don't supports dots which make them longer with half of value, however you dot can be specified as another rest with half value of previous one, for example: dotted half pause = `[2, 4]`.
+As long as rests are represented as integers, they don't support dots which make them longer with half of value, however you dot can be specified as another rest with half value of previous one, for example: dotted half pause = `[2, 4]`.
 
 Example of using rests:
 ```
@@ -87,9 +87,9 @@ synth(notes);
 This code is equivalent of:
 [[notes/cd4fga8c.svg]]
 
-## Commands
+### Commands
 The commands are strings with instruction placed in the staff and it instructs consuming service about the way of execution of the staff. 
-The commands is always of the following syntax:
+The commands are always of the following syntax:
 
 ```
 <instruction>:arg1,arg2,arg3
@@ -105,36 +105,6 @@ midi(notes);
 This code will play following notes using church organ by MIDI engine:
 [[notes/cdef.svg]]
 
-## Polyphony
-Actually, polyphony is not a part of music notation, rather it is supported by audio services, like [[smnp.audio.midi]] and [[smnp.audio.synth]]. However, in both audio engines it works in the same way, and it can be done simply by passing multiple staffs to one notes consumer. 
-
-For example, let's say you have following voices:
-[[notes/twinkle1.svg]]
-[[notes/twinkle2.svg]]
-
-As regards the Synthesising engine ([[smnp.audio.synth]]), notes above can be merged to one wave simply by passing
-both staffs as an arguments of [[smnp.audio.synth#wave]] or [[smnp.audio.synth#synth]] function, as follows:
-```
-twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
-twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
-
-twinkle = wave(twinkle1, twinkle2);
-synth(twinkle);
-
-# or just
-synth(twinkle1, twinkle2);
-```
-
-As far as the MIDI engine ([[smnp.audio.midi]]) is concenred, these notes can be put into [[smnp.audio.midi#midi]] functions in the exactly the same way as in the previous example:
-```
-twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
-twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
-
-midi(twinkle1, twinkle2);
-```
-
-The both examples playts the following notes:
-[[notes/twinkle.svg]]
 
 ### Tuplets
 Tuplets can be achieved with [[smnp.music#tuplet]] function (and its derivatives, like [[smnp.music#triplet]] and [[smnp.music#quintuplet]]).
@@ -164,3 +134,33 @@ println(note);                 # C4:(7/16)
 [[notes/ties2.svg]]
 
 Unfortunately, the _staff construction_ syntax doesn't allow you to tie notes across the measures. If you want to achieve that, you need to do some workarounds, like concatenating lists or getting rid of time signature in _staff construction_.
+
+# Polyphony
+Actually, polyphony is not a part of music notation, rather it is supported by audio services, like [[smnp.audio.midi]] and [[smnp.audio.synth]]. However, in both audio engines it works in the same way, and it can be done simply by passing multiple staffs to one notes consumer. 
+
+For example, let's say you have following voices:
+[[notes/twinkle1.svg]]
+[[notes/twinkle2.svg]]
+
+As regards the Synthesizing engine ([[smnp.audio.synth]]), notes above can be merged to one wave simply by passing both staffs as arguments of [[smnp.audio.synth#wave]] or [[smnp.audio.synth#synth]] function, as follows:
+```
+twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
+twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
+
+twinkle = wave(twinkle1, twinkle2);
+synth(twinkle);
+
+# or just
+synth(twinkle1, twinkle2);
+```
+
+As far as the MIDI engine ([[smnp.audio.midi]]) is concerned, these notes can be put into [[smnp.audio.midi#midi]] functions in exactly the same way as in the previous example:
+```
+twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
+twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
+
+midi(twinkle1, twinkle2);
+```
+
+The both examples play the following notes:
+[[notes/twinkle.svg]]
