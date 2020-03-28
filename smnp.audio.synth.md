@@ -4,9 +4,86 @@ The `smtp.audio.synth` module is an equivalent of [Synthesizing module](https://
 ## Playing notes
 The [[Music notation]] guide instructs how to compose notes that are consumable by the fundamental functions of this module.
 
-## Designing the shape of sound
+## Modelling the shape of sound
+The `smnp.audio.synth` module allows you to model your custom sound and use it to compose music. You can specify both the overtones and envelope shape, which are the key element that impacts the final sound shape.
+
 ### Overtones
+Overtones allows you to specify the sound of single note being compiled. In fact each note can be composed from sine waves with greater and greater frequencies. The `overtones` parameter is a list of float values, that represents a quotient of influence each overtone to output wave's amplitude. First value at the list is related to fundamental tone. Second one is related to first overtone (second harmonic), the third one is related to second overtone (third harmonic) and so on. You can read more about overtones at [Wikipedia](https://en.wikipedia.org/wiki/Overtone).
+
+To disable overtone simply put `0.0` at proper place of list. For example sound with `overtones = [1.0, 0.0, 0.3]` consists only of fundamental tone with magnitude equal to `1.0` of total magnitude and third harmonic with magnitude equal to 0.3 of total magnitude. No other overtones are enabled.
+
+#### Examples (with corresponding plots):
+##### Example 1 (1 overtone - ideal pitchfork sound)
+```
+#                           v 1st                    
+wave = wave({ overtones -> [1.0] }, [@a:64]) # a = 440 Hz
+plot(wave)
+plot(fft(wave))
+```
+
+##### Example 2 (2 overtones)
+```
+#                           v 1st     v 3rd
+wave = wave({ overtones -> [0.7, 0.0, 0.3] }, [@a:64])
+plot(wave)
+plot(fft(wave))
+```
+
+##### Example 3 (3 overtones)
+```
+#                           v 1st     v 3rd                v 14th
+wave = wave({ overtones -> [0.5, 0.0, 0.3] + (10 ^ 0.0) + [0.2] }, [@a:64])
+plot(wave)
+plot(fft(wave))
+```
+
 ### Envelope
+The envelope has the impact on magnitude of the sound.
+It is a simple function with domain covering the single note sound length and with values between `0.0` and `1.0`.
+Envelope is applied after overtones generation and it simulates the time-aspect of the sound: the key press, key release and so on.
+
+As the [[smnp.audio.synth#wave]] and [[smnp.audio.synth#synth]] functions support config maps, they accept envelopes config maps set as the value of `envelope` key (see [[smnp.audio.synth#wave]]).
+Because the envelope is represented also by config map, [[smnp.audio.synth]] module provides also factory functions for each supported envelope, which accept arguments as parameters and provides proper config map. 
+
+Even though you can simply pass the config map to the [[smnp.audio.synth#wave]] and [[smnp.audio.synth#synth]] functions, it is rather recommended to use factory functions because of getting rid of boilerplate.
+
+So far, [[smnp.audio.synth]] _out-of-the-box_ provides two types of envelopes: _ADSR_ and _constant_.
+
+#### ADSR
+The _ADSR_ stands for _Attack-Decay-Sustain-Release_ and models the 4-stages sound progress ([source](https://en.wikipedia.org/wiki/Envelope_(music)#ADSR)):
+* _Attack_ is the time taken for initial run-up of level from nil to peak, beginning when the key is pressed.
+* _Decay_ is the time taken for the subsequent run down from the attack level to the designated sustain level.
+* _Sustain_ is the level during the main sequence of the sound's duration, until the key is released.
+* _Release_ is the time taken for the level to decay from the sustain level to zero after the key is released.
+
+##### Factory function
+The [[smnp.audio.synth#adsr]] is factory function for _ADSR_ envelope.
+
+##### Example
+```
+wave1 = wave({ envelope -> adsr(0.2, 0.4, 0.7, 0.7) }, [@c:64]);
+wave2 = wave({ envelope -> adsr(0.5, 0.7, 0.9, 0.3) }, [@c:64]);
+plot({ title = "wave1" }, { name -> "wave1", y -> wave });
+plot({ title = "wave2" }, { name -> "wave2", y -> wave });
+```
+This code results in following plots (please compare the magnitudes of produced sounds):
+
+
+#### Constant
+The _constant_ envelope does not change the sound shape at all. Technically, it is a constant function of `1.0` value, so it returns an unchanged sound with the max magnitude.
+
+##### Factory function
+The [[smnp.audio.synth#constant]] is factory function for _constant_ envelope.
+
+##### Example
+```
+adsr = wave({ envelope -> adsr(0.2, 0.4, 0.7, 0.7) }, [@c:64]);
+const = wave({ envelope -> constant() }, [@c:64]);
+plot({ title = "adsr" }, { name -> "adsr", y -> wave });
+plot({ title = "const" }, { name -> "const", y -> wave });
+```
+This code results in following plots (please compare the magnitudes of produced sounds):
+
 
 # Functions
 ## wave
