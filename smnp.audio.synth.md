@@ -62,6 +62,20 @@ The _ADSR_ stands for _Attack-Decay-Sustain-Release_ and models the 4-stages sou
 * _Sustain_ is the level during the main sequence of the sound's duration, until the key is released.
 * _Release_ is the time taken for the level to decay from the sustain level to zero after the key is released.
 
+##### Shape
+Following plot shows the ADSR envelope shape with given parameters:
+* `p1 = 0.2`
+* `p2 = 0.4`
+* `p3 = 0.8`
+* `s = 0.7`
+
+[[plots/envelopes/adsr.svg]]
+Note, that the plot is generated for `L = 10000` samples.
+So the corresponding points of stages can be calculated as follows:
+* `p1x = p1 * L = 0.2 * 10000 = 2000`
+* `p2x = p2 * L = 0.4 * 10000 = 4000`
+* `p3x = p3 * L = 0.8 * 10000 = 8000`
+
 ##### Factory function
 The [[smnp.audio.synth#adsr]] is factory function for _ADSR_ envelope.
 
@@ -78,6 +92,10 @@ This code results in following plots (please compare the magnitudes of produced 
 
 #### Constant
 The _constant_ envelope does not change the sound shape at all. Technically, it is a constant function of `1.0` value, so it returns an unchanged sound with the max magnitude.
+
+##### Shape
+Following plot shows the constant envelope shape:
+[[plots/envelopes/constant.svg]]
 
 ##### Factory function
 The [[smnp.audio.synth#constant]] is factory function for _constant_ envelope.
@@ -150,8 +168,6 @@ adsr(p1: float = 0.1, p2: float = 0.3, p3: float = 0.8, s: float = 0.8)
 Produces ADSR (_Attack-Decay-Sustain-Release_) wave envelope of given parameters. In fact, it produces a config map
 that is parsed by [smnp.audio::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function.
 
-[[plots/envelopes/adsr.svg]]
-
 #### Arguments
 * `p1` - (values between 0.0 and 1.0) the end point of _Attack_ 
 * `p2` - (values between 0.0 and 1.0) the end point of _Decay_ 
@@ -174,8 +190,6 @@ constant()
 ```
 Produces constant wave envelope with value of 1.0. In fact, it produces a config map
 that is parsed by [smnp.audio::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function.
-
-[[plots/envelopes/constant.svg]]
 
 #### Output
 * `map<string><string>` - a config map that represents the constant envelope - actually it is exactly `{ name -> "const" }`
