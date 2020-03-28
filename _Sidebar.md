@@ -1,6 +1,7 @@
 **S**imple **M**usic **N**otation **P**rocessor
 * [[Home]]
 * [[Getting started]]
+* [[Music notation]]
 
 SMNP Language Reference
 * [[About SMNP Language]]
