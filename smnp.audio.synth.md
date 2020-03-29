@@ -166,7 +166,7 @@ synth(wave);
 adsr(p1: float = 0.1, p2: float = 0.3, p3: float = 0.8, s: float = 0.8)
 ```
 Produces ADSR (_Attack-Decay-Sustain-Release_) wave envelope of given parameters. In fact, it produces a config map
-that is parsed by [smnp.audio::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function.
+that is parsed by [smnp.audio::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function. Find out more on [[smnp.audio.synth#adsr]].
 
 #### Arguments
 * `p1` - (values between 0.0 and 1.0) the end point of _Attack_ 
@@ -189,7 +189,7 @@ synth(wave);
 constant()
 ```
 Produces constant wave envelope with value of 1.0. In fact, it produces a config map
-that is parsed by [smnp.audio::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function.
+that is parsed by [smnp.audio::wave](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.audio.synth#wave) function. Find out more on [[smnp.audio.synth#constant]].
 
 #### Output
 * `map<string><string>` - a config map that represents the constant envelope - actually it is exactly `{ name -> "const" }`
