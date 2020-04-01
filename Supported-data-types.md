@@ -13,7 +13,7 @@ All of them are well known from other popular programming languages, like Java e
 `int` is numeric data type and is suitable to signed integers, like -6, 0, 1, 14, 23164 etc.
 
 Example:
-```
+```php
 a = 1;
 b = -15;
 
@@ -27,7 +27,7 @@ _none_
 `float` is numeric data type suitable for non-integer values, like: -3.4, 0.01, 3.14, 12.0043 etc.
 
 Example:
-```
+```php
 pi = 3.14;
 r = 12.5;
 
@@ -43,7 +43,7 @@ _none_
 operations introducing two constant values: `true` and `false`.
 
 Example:
-```
+```php
 _2b = false;
 
 println(_2b or not _2b); # true
@@ -58,7 +58,7 @@ to create string of any characters, including Unicode.
 For now, strings can be delimited only with double quote (`"`).
 
 Example:
-```
+```php
 text = "Hello, world!";
 
 println(text);   # Hello, world!
@@ -121,8 +121,8 @@ Lists can be nested, which means they can contain another
 lists that can contain yet another lists and so on.
 
 Example:
-```
-myList = [1, "hello", @Ab:2d, true, 14.0, [ "even", "other", list!"], [], {}];
+```php
+myList = [1, "hello", @Ab:2d, true, 14.0, [ "even", "other", "list!"], [], {}];
 println(myList.size);            # 9
 println([14].size);              # 1
 println([].size);                # 0
@@ -137,7 +137,7 @@ At the end of the staff there is double-pipe (`||`) sign placed. In contrast to 
 **Note**: apart from the special syntax, _staff construction_ is evaluated to **regular lists**.
 
 Example:
-```
+```php
 x = $ @a    @g    @b  @a  @g  @a  @f:2 @d:2 2 | @c @d @f @g  @a   @f   @g:2 @g:2 2 |
       @a    @g    @b  @a  @g  @a  @f:2 @d:2 2 | @c @d @f @g  @f   @e   @d:2 @d:2 2 |
       @d5:2 @d5:2 @c5 @c5 @d5 @d5 @a:2 @a:2 2 | @f @g @a @c5 @a:2 @a:2 1           |
@@ -167,7 +167,7 @@ Lists and other maps can't be used as keys. Note that if string
 key doesn't have any whitespaces, there is no need to use quotes around it.
 
 Example:
-```
+```php
 myMap = {
     1 -> "hello",
     @c -> "world",
@@ -195,7 +195,7 @@ functions that don't return anything. It can't be used in any way and the only p
 to do something with that is getting the type of it or getting a string representation of it.
 
 Example:
-```
+```php
 println(println());    
 ```
 It throws following error:
