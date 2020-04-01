@@ -7,7 +7,7 @@ Initialization can be done with assignment operator (`=`). The right-hand side s
 expression (value, function call or even other variable) but the left-hand side can be only
 variable identifier.
 
-```
+```php
 myVar;        # It is not a declaration
 myVar = 2;    # It is a declaration. From now you are able to use variable myVar
 3 = 2;        # error! 
@@ -18,7 +18,7 @@ var2 = myVar; # Also correct
 Variables are nothing but references to objects (values) and they don't have any type.
 In other words you are able to assign value of different type to already initialized variable.
 
-```
+```php
 myVar = 2;
 println(myVar);              # 2
 myVar = "Hello, world!";
@@ -28,7 +28,7 @@ println(myVar);              # Hello, world!
 Because assignment is an expression which returns a value being assigned it is possible
 to perform multiple initialization.
 
-```
+```php
 a = b = c = 10;             # It is like a = (b = (c = 10))
 println(a == b and b == c); # true
 ```
@@ -41,7 +41,7 @@ Scopes are strongly related to blocks.
 Block is a set of statements and expressions bounded on both sides with `{` and respectively `}`.
 Even though it is not required and you can write whole code in one line, it is highly recommend
 to use any kind of indentations for each block, including blocks nested inside.
-```
+```php
 println("I'm outside any block");
 
 {
@@ -59,7 +59,7 @@ In context of variable mechanism it is important to know that variables declared
 block are available to each instructions following declaration **in the same block** 
 and for each nested block placed after variable declaration.
 
-```
+```php
 var1 = "top-level";
 {
     var2 = "first-level";
@@ -100,7 +100,7 @@ List of keywords:
 * `as`
 
 
-```
+```php
 # Valid identifiers
 i
 var
@@ -131,7 +131,7 @@ of string, put object to list and so on.
 You are able to produce note basing on given one with new pitch or join two or more lists 
 but these operations produces new objects and leave values unmodified.
 
-```
+```php
 a = [1, 2];
 b = [3, 4];
 c = a + b;
