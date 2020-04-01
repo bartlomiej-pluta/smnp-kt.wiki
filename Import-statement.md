@@ -7,7 +7,7 @@ The `import` statement expects a canonical name of module, which is a sequence o
 It is also possible to pass a string literal - it will go through the parser without any errors, however evaluator will throw one. That's because there are plans to enable importing local modules as a simple scripts with SMNP code, which is not supported yet.
 
 Example:
-```
+```php
 import smnp.io;
 import smnp.collection;
 
