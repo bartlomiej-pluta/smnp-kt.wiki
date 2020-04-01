@@ -10,7 +10,7 @@ This syntax is totally covered in [[Supported data types#note]] section, so in c
 The base note literal consists of `@` tag and pitch (which is case-insensitive).
 
 Example:
-```
+```php
 @c
 @D#
 @Eb
@@ -24,7 +24,7 @@ Example:
 Optionally, you can specify an octave just next to the note's pitch. If no octave specified, the default value is 4.
 
 Example
-```
+```php
 @c4
 @C5
 @g#2
@@ -42,7 +42,7 @@ The value represents the denominator (`n`) of fraction `1/n`, so:
 You can also put optional `d` letter at the very end of duration which stands for dotted note and extends its duration by half.
 
 Examples:
-```
+```php
 @c:4      # quarter note
 @Ab:4d    # dotted quarter note (1/4 + 1/8)
 @b:8      # eight note 
@@ -53,14 +53,14 @@ Examples:
 The staff is a container for notes, rests and commands (meta instructions) that are very enough to compose music. In SMNP environment, the staff is always of the `list<note, int, string>` type, so it is the list consisted of notes, integers (which acts as rests) and strings (which acts as commands).
 
 Example:
-```
+```php
 C = [@c, @d, @e, @f];
 ```
 The code results in following notes:
 [[notes/cdef.svg]]
 
 You can also use _staff construction_ syntax which is a special way to construct a list of notes, integers and strings and allows you to keep correct time signature of inserted notes. Find out more about _staff construction_ at the [[Supported data types#list]] section.
-```
+```php
 C = $ 4/4 @c @d @e @f ||;
 ```
 
@@ -80,7 +80,7 @@ Rest is nothing but integer placed among the notes. Value of number determines r
 As long as rests are represented as integers, they don't support dots which make them longer with half of value, however you dot can be specified as another rest with half value of previous one, for example: dotted half pause = `[2, 4]`.
 
 Example of using rests:
-```
+```php
 notes = $ 4/4 @c @d 4 @ | @g @a 4 @c5 ||;
 synth(notes);
 ```
@@ -98,7 +98,7 @@ The commands are always of the following syntax:
 For example, the `"i:20`" changes the MIDI instrument to church organ (`20` is the number of church organ according to General MIDI standard).
 
 Example:
-```
+```php
 notes = $ 4/4 "i:20" @c @d @e@f ||;
 midi(notes);
 ```
@@ -110,7 +110,7 @@ This code will play following notes using church organ by MIDI engine:
 Tuplets can be achieved with [[smnp.music#tuplet]] function (and its derivatives, like [[smnp.music#triplet]] and [[smnp.music#quintuplet]]).
 
 Example:
-```
+```php
 notes = $ 4/4 @g:2 @d5:2 | triplet(@c5:8, @h:8, @a:8) @g5:2 @d5 ||.flatten();
 ```
 
@@ -123,11 +123,11 @@ The code will play following notes:
 Notes can be tied using `+` (plus) operator between `note` and `int`. This allows you to achieve arbitrary duration of note that you can meet in regular music sheets.
 
 Example:
-```
+```php
 notes = $ @c:2 @c5:2 + 2 @h:2 + 2 @a:2 + 4 @f @g:2 ||;
 ```
 [[notes/ties1.svg]]
-```
+```php
 note = $ @c + 4 + 8 + 16) ||;
 println(note);                 # C4:(7/16)
 ```
@@ -143,7 +143,7 @@ For example, let's say you have following voices:
 [[notes/twinkle2.svg]]
 
 As regards the Synthesizing engine ([[smnp.audio.synth]]), notes above can be merged to one wave simply by passing both staffs as arguments of [[smnp.audio.synth#wave]] or [[smnp.audio.synth#synth]] function, as follows:
-```
+```php
 twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
 twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
 
@@ -155,7 +155,7 @@ synth(twinkle1, twinkle2);
 ```
 
 As far as the MIDI engine ([[smnp.audio.midi]]) is concerned, these notes can be put into [[smnp.audio.midi#midi]] functions in exactly the same way as in the previous example:
-```
+```php
 twinkle1 = $ 4/4 @c @c @g @g | @a @a @g:2 ||;
 twinkle2 = $ 4/4 @c @c @e @e | @f @f @e:2 ||;
 
