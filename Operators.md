@@ -75,7 +75,7 @@ in case of ambiguity.
 | `^`             |    10      | 
 
 Remember, that in spite of operators precedence you can always force priority using parentheses:
-```
+```php
 a = -2+2;
 b = -(2+2);
 
