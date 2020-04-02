@@ -34,7 +34,7 @@ So far, supported commands are:
 
 # Functions
 ## midi
-```
+```php
 midi(...notes: list<note, int, string>)                                      #1
 midi(config: map<string><>, ...notes: list<note, int, string>)               #2
 midi(notes: map<int><list<list<note, int, string>>>)                         #3
@@ -64,7 +64,7 @@ It allows you to make use of special channel (for example the 10th for drums) as
 * `midiFile` - the name of MIDI file intended to be played
 
 ## midiHelp
-```
+```php
 midiHelp(command: string)                                                                       #1
 midiHelp(instrument: int, bpm: int = 120, begin: note = @C1, end: note = @H9, channel: int = 1) #2
 ```
