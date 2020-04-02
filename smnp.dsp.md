@@ -1,6 +1,6 @@
 # Functions
 ## plot
-```
+```php
 plot(...signals: list<int, float>)                     #1
 plot(config: map<string><>, ...signals: map<string><>) #2
 ```
@@ -37,7 +37,7 @@ Available formats:
 | x | `list<int, float>` | The X series (horizontal axis).                               | No    | 0, 1, 2, ... |
 
 #### Example
-```
+```php
 plot(fft(wave([@F#])));
 
 plot({ title -> "Example plot", output -> "myFile", format -> "pdf" },
@@ -48,7 +48,7 @@ plot({ title -> "Example plot", output -> "myFile", format -> "pdf" },
 ```
 
 ## fft
-```
+```php
 fft(signal: list<int, float>)
 ```
 Returns a signal passed through _FFT/radix-2_ algorithm as a list of floats.
