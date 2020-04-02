@@ -14,7 +14,7 @@ To disable overtone simply put `0.0` at proper place of list. For example sound 
 
 #### Examples (with corresponding plots):
 ##### Example 1 (1 overtone - ideal pitchfork sound)
-```
+```php
 #                           v 1st                    
 wave = wave({ overtones -> [1.0] }, [@a:64]) # a = 440 Hz
 plot({ title -> "wave" }, { name -> "wave", y -> wave })
@@ -24,7 +24,7 @@ plot({ title -> "spectrum" }, { name -> "spectrum", y -> fft(wave) })
 [[plots/overtones/spectrum1.svg]]
 
 ##### Example 2 (2 overtones)
-```
+```php
 #                           v 1st     v 3rd
 wave = wave({ overtones -> [0.7, 0.0, 0.3] }, [@a:64])
 plot({ title -> "wave" }, { name -> "wave", y -> wave })
@@ -34,7 +34,7 @@ plot({ title -> "spectrum" }, { name -> "spectrum", y -> fft(wave) })
 [[plots/overtones/spectrum2.svg]]
 
 ##### Example 3 (3 overtones)
-```
+```php
 #                           v 1st     v 3rd                v 14th
 wave = wave({ overtones -> [0.5, 0.0, 0.3] + (10 ^ 0.0) + [0.2] }, [@a:64])
 plot({ title -> "wave" }, { name -> "wave", y -> wave })
@@ -77,7 +77,7 @@ So the corresponding points of stages can be calculated as follows:
 * `p3x = p3 * L = 0.8 * 10000 = 8000`
 
 ##### Example
-```
+```php
 wave1 = wave({ envelope -> adsr(0.2, 0.4, 0.7, 0.7) }, [@c:8]);
 wave2 = wave({ envelope -> adsr(0.5, 0.7, 0.9, 0.3) }, [@c:8]);
 plot({ title -> "wave1" }, { name -> "wave1", y -> wave1 });
@@ -95,7 +95,7 @@ Following plot shows the constant envelope shape:
 [[plots/envelopes/constant.svg]]
 
 ##### Example
-```
+```php
 overtones = [1.0];
 adsr = wave({ envelope -> adsr(0.2, 0.4, 0.7, 0.7), overtones -> overtones }, [@c:16]);
 const = wave({ envelope -> constant(), overtones -> overtones }, [@c:16]);
@@ -108,7 +108,7 @@ This code results in following plots (please compare the magnitudes of produced 
 
 # Functions
 ## wave
-```
+```php
 wave(config: map<string><>, notes: ...list<note, int, string>)
 wave(...notes: list<note, int, string>)
 ```
@@ -130,14 +130,14 @@ Compiles a given notes to wave, which is represented by list of integers with va
 * `list<int>` - compiled wave ready to be played via `synth()` function
 
 #### Example
-```
+```php
 notes = [@c, @c, @g, @g, @a, @a, @g:2, @f, @f, @e, @e, @d, @d, @c:2];
 music = wave({ bpm -> 170, overtones -> [0.7, 0.0, 0.0, 0.2, 0.0, 0.0, 0.1] }, notes);
 synth(music);
 ```
 
 ## synth
-```
+```php
 synth(wave: list<int>)                                          #1
 synth(config: map<string><>, notes: ...list<note, int, string>) #2
 synth(...notes: list<note, int, string>)                        #3
@@ -150,13 +150,13 @@ Synthesises produced wave (`#1`) or calls internaly '[smnp.audio.synth#wave]] fu
 * `notes` - see [[smnp.audio.synth#wave]]
 
 #### Example
-```
+```php
 wave = wave(range(@c, @c5, "diatonic"));
 synth(wave);
 ```
 
 ## adsr
-```
+```php
 adsr(p1: float = 0.1, p2: float = 0.3, p3: float = 0.8, s: float = 0.8)
 ```
 Produces ADSR (_Attack-Decay-Sustain-Release_) wave envelope of given parameters. In fact, it produces a config map
@@ -172,14 +172,14 @@ that is parsed by [smnp.audio.synth#wave]] function. Find out more on [[smnp.aud
 * `map<string><string, float>` - a config map that represents the configured ADSR envelope
 
 #### Example
-```
+```php
 notes = range(@c, @c5);
 wave = wave({ envelope -> adsr(0.2, 0.3, 0.9, 0.8) }, notes);
 synth(wave);
 ```
 
 ## constant
-```
+```php
 constant()
 ```
 Produces constant wave envelope with value of 1.0. In fact, it produces a config map
@@ -189,7 +189,7 @@ that is parsed by [[smnp.audio.synth#wave]] function. Find out more on [[smnp.au
 * `map<string><string>` - a config map that represents the constant envelope - actually it is exactly `{ name -> "const" }`
 
 #### Example
-```
+```php
 notes = range(@c, @c5);
 wave = wave({ envelope -> constant() }, notes);
 synth(wave);
