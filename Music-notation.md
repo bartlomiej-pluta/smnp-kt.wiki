@@ -50,7 +50,7 @@ Examples:
 ```
 
 # Staff
-The staff is a container for notes, rests and commands (meta instructions) that are very enough to compose music. In SMNP environment, the staff is always of the `list<note, int, string>` type, so it is the list consisted of notes, integers (which acts as rests) and strings (which acts as commands).
+The staff is a container for notes, rests and commands (meta instructions) that are very enough to compose music. In SMNP environment, the staff is always of the `list<note, int, map<string><>>` type, so it is the list consisted of notes, integers (which acts as rests) and maps (which acts as commands).
 
 Example:
 ```php
@@ -88,21 +88,21 @@ This code is equivalent of:
 [[notes/cd4fga8c.svg]]
 
 ### Commands
-The commands are strings with instruction placed in the staff and it instructs consuming service about the way of execution of the staff. 
-The commands are always of the following syntax:
+The commands are represented by maps of string keys and arbitrary values. The key determines the name of command and the associated value is a supported argument of command (it could be simple type, like `int`, `string` as well as container types, like `list` or even another `map`).
 
-```
-<instruction>:arg1,arg2,arg3
-```
-
-For example, the `"i:20`" changes the MIDI instrument to church organ (`20` is the number of church organ according to General MIDI standard).
+For the sake of convenience, services that consume note sheets and support some commands provides factory functions that produces a command map basing on passed values. For example, the `bpm(120)` function will produce `{ bpm -> 120 }` map. Beside the service-dependent functions, SMNP standard library provides also a common commands that can be used across each service and are supported by all of them (i.e. `velocity()`). These commands are contained in [[smnp.music.command]] module.
 
 Example:
 ```php
-notes = $ 4/4 "i:20" @c @d @e@f ||;
+notes = $ 4/4 instrument(20) @c @d @e @f ||;
 midi(notes);
 ```
-This code will play following notes using church organ by MIDI engine:
+which is equivalent of:
+```php
+notes = $ 4/4 { instrument -> 20 } @c @d @e @f ||;
+midi(notes);
+```
+The both snippets will play following notes using church organ by MIDI engine:
 [[notes/cdef.svg]]
 
 
