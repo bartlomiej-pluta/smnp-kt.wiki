@@ -24,14 +24,6 @@ Compare following notes' durations:
 | H, thirty-second| `@h:32`             | `@h:1`
 | C, sixty-fourth | `@c:64`             | not available
 
-## Supported commands
-The [[smnp.audio.midi#midi]] function supports string command which modifies some parameters of notes sequencing.
-
-So far, supported commands are:
-| Command     | Description | Example
-|:-----------:|:-----------:|:-------
-| `i:<a>`     | Changes the instrument to the one with number of `<a>` for channel assigned to staff that defines the command. | `i:20` - change current instrument to church organ
-
 # Functions
 ## midi
 ```php
