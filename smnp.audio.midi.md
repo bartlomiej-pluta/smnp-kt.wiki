@@ -35,11 +35,11 @@ So far, supported commands are:
 # Functions
 ## midi
 ```php
-midi(...notes: list<note, int, string>)                                      #1
-midi(config: map<string><>, ...notes: list<note, int, string>)               #2
-midi(notes: map<int><list<list<note, int, string>>>)                         #3
-midi(config: map<string><>, notes: map<int><list<list<note, int, string>>>)  #4
-midi(midiFile: string)                                                       #5
+midi(...notes: list<note, int, map<string><>>)                                      #1
+midi(config: map<string><>, ...notes: list<note, int, map<string><>>)               #2
+midi(notes: map<int><list<list<note, int, map<string><>>>>)                         #3
+midi(config: map<string><>, notes: map<int><list<list<note, int, map<string><>>>>)  #4
+midi(midiFile: string)                                                              #5
 ```
 Allows you to play given notes using MIDI engine (`#1`, `#2`, `#3`, `#4`) and play existing MIDI file (`#5`).
 
@@ -52,6 +52,8 @@ Allows you to play given notes using MIDI engine (`#1`, `#2`, `#3`, `#4`) and pl
 | bpm | `int` | Tempo determined as a number of beats per minute. | 120
 | ppq | `int` | The _Pulses Per Quarter_ - a MIDI parameter which determines the resolution of MIDI events list. Specifies the smallest/atomic unit of time used to play notes. If specified, it disables the default way to determining a duration of notes and switches it to _ticks_. For example, if `PPQ = 2` the `@c:1` is eight note, the `@c:2` is the quarter note, the `@c:4` is half note and `@c:8` is whole note. | -
 | output | `string` | The output MIDI file, where notes are intended to be written. If specified, the notes won't be played, only written to MIDI file. | -
+| instrument | `int` | Instrument intended to be used | `0` (piano)
+| velocity | `float` | The velocity of sounds in range between `0.0` and `1.0` | `1.0`
 
 ##### #1, #2
 * `notes` - is a list of staffs that are intended to be played polyphonically. Each staff is played using different channel (the MIDI's limit is up to 16 channels). Thanks to that, each staff can be played by different instrument. If you need to have more than 16 polyphonic lines, look at `#3` and `#4` respectively.
@@ -62,6 +64,9 @@ It allows you to make use of special channel (for example the 10th for drums) as
 
 ##### #5
 * `midiFile` - the name of MIDI file intended to be played
+
+##### Supported music sheet commands
+Both `instrument` and `velocity` parameters of `config` argument (see the previous table) can act as a command with exactly the same arguments syntax and can be placed inside the `notes` staffs (please refer to [[Music notation#Commands]] to find out more about commands).
 
 ## midiHelp
 ```php
@@ -82,3 +87,15 @@ Allows to obtain some useful info about your OS' MIDI engine (`#1`). Allows you 
 * `end` - the range-ending note
 * `channel` - the channel intended to be used for test
 ```
+
+## instrument
+```php
+instrument(instrument: int)
+```
+Factory function for `instrument` command, which changes instrument intended to be used by [[smnp.audio.midi#midi]] function.
+
+##### Arguments
+* `instrument` - the ID of MIDI instrument
+
+##### Output
+* a command map
