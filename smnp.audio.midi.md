@@ -86,7 +86,6 @@ Allows to obtain some useful info about your OS' MIDI engine (`#1`). Allows you 
 * `begin` - the range-beginning note
 * `end` - the range-ending note
 * `channel` - the channel intended to be used for test
-```
 
 ## instrument
 ```php
