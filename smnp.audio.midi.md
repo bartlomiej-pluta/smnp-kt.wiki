@@ -57,7 +57,7 @@ It allows you to make use of special channel (for example the 10th for drums) as
 ##### #5
 * `midiFile` - the name of MIDI file intended to be played
 
-##### Supported music sheet commands
+#### Supported music sheet commands
 Both `instrument` and `velocity` parameters of `config` argument (see the previous table) can act as a command with exactly the same arguments syntax and can be placed inside the `notes` staffs (please refer to [[Music notation#Commands]] to find out more about commands).
 
 ## midiHelp
