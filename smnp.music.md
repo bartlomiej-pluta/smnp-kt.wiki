@@ -56,9 +56,9 @@ println(range(@d5, @a5, "chromatic") == [@d#5, @f#5, @g#5]);                    
 ## transpose
 ```php
 transpose(value: int, ...notes: <note, int, string>)
-transpose(value: int, notes: list<note, int, string>)
+transpose(value: int, notes: list<note, int, map<string><>>)
 ```
-Transposes provided notes by given value which is a number of semitones. Integers and strings are ignored.
+Transposes provided notes by given value which is a number of semitones. Integers and maps are ignored.
 
 ## tuplet 
 ```php
@@ -89,10 +89,10 @@ Returns `tuplet(4, a, b, c, d, e)`.
 
 ## semitones
 ```php
-semitones(...notes: <note, int, string>)
-semitones(staff: list<note, int, string>)
+semitones(...notes: <note, int, map<string><>>)
+semitones(staff: list<note, int, map<string><>>)
 ```
-Returns a list of numbers of semitones between provided notes. The list is initially filtered against integers and strings, so the input list should have at least 2 notes.
+Returns a list of numbers of semitones between provided notes. The list is initially filtered against integers and maps, so the input list should have at least 2 notes.
 
 #### Example
 ```php
@@ -111,10 +111,10 @@ println(e); # [7]
 
 ## transposeTo
 ```php
-transposeTo(target: note, ...notes: <note, int, string>)
-transposeTo(target: note, staff: list<note, int, string>)
+transposeTo(target: note, ...notes: <note, int, map<string><>>)
+transposeTo(target: note, staff: list<note, int, map<string><>>)
 ```
-Transposes provided notes to given target, so that the first of transposed notes will be equal to target. Integers and strings are ignored.
+Transposes provided notes to given target, so that the first of transposed notes will be equal to target. Integers and maps are ignored.
 
 #### Example
 ```php
@@ -138,7 +138,7 @@ Returns a copy of the note with given octave.
 note.withDuration(duration: int)
 note.withDuration(numerator: int, denominator: int)
 ```
-Returns a copy of the note with given note using both supported ways: the simple one (with duration and optional dot) and fully qualified one (see [smnp.lang::Note](https://github.com/bartlomiej-pluta/smnp/wiki/smnp.lang#notepitch-string-octave-int-durationnumerator-int-durationdenominator-int) to find out more).
+Returns a copy of the note with given note using both supported ways: the simple one (with duration and optional dot) and fully qualified one (see [[smnp.lang#Note]] to find out more).
 
 ## note.transpose
 ```php
