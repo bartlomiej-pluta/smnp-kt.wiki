@@ -109,7 +109,7 @@ This code results in following plots (please compare the magnitudes of produced 
 # Functions
 ## wave
 ```php
-wave(config: map<string><>, notes: ...list<note, int, string>)
+wave(config: map<string><>, notes: ...list<note, int, map<string><>>)
 wave(...notes: list<note, int, string>)
 ```
 Compiles a given notes to wave, which is represented by list of integers with values between 0 and 255. You can pass additional config object which is a map overriding default configuration parameters.
@@ -126,6 +126,9 @@ Compiles a given notes to wave, which is represented by list of integers with va
 
 * `notes` - a list of items intended for compilation to wave. Strings are not supported, however, because of compatibility with  [[smnp.audio.midi]] module are accepted and simply ignored.
 
+#### Supported music sheet commands
+All parameters of `config` argument (see the previous table) can act as a command with exactly the same arguments syntax and can be placed inside the `notes` staffs (please refer to [[Music notation#Commands]] to find out more about commands).
+
 #### Output
 * `list<int>` - compiled wave ready to be played via `synth()` function
 
@@ -139,7 +142,7 @@ synth(music);
 ## synth
 ```php
 synth(wave: list<int>)                                          #1
-synth(config: map<string><>, notes: ...list<note, int, string>) #2
+synth(config: map<string><>, notes: ...list<note, int, map<string><>>) #2
 synth(...notes: list<note, int, string>)                        #3
 ```
 Synthesises produced wave (`#1`) or calls internaly '[smnp.audio.synth#wave]] function and then synthesises it (`#2`, `#3`).
@@ -194,3 +197,56 @@ notes = range(@c, @c5);
 wave = wave({ envelope -> constant() }, notes);
 synth(wave);
 ```
+
+## overtones
+```php
+overtones(overtones: list<float>)
+```
+Factory function for `overtones` command, which changes the overtones of wave being created.
+
+#### Arguments
+* `overtones` - the list of overtones' magnitudes (see [[smnp.audio.synth#Overtones]])
+
+#### Output
+* a command map
+
+## envelope
+```php
+envelope(envelope: map<string><>)
+```
+Factory function for `envelope` command, which changes the envelope of wave being created.
+
+#### Arguments
+* `envelope` - the config map of envelope (see [[smnp.audio.synth#Envelope]])
+
+#### Output
+* a command map
+
+#### Example
+```php
+synth($ 3/4 @c @e @g | envelope(adsr(0.1, 0.15, 0.3, 0.7)) @c5 @g @e | @c:2d ||);
+```
+
+## tuning
+```php
+tuning(tuning: float)
+```
+Factory function for `tuning` command, which changes the tuning of produced wave.
+
+#### Arguments
+* `tuning` - the frequency [Hz] for `@A4` note
+
+#### Output
+* a command map
+
+## bpm
+```php
+bpm(bpm: int)
+```
+Factory function for `bpm` command, which changes the tempo in produced wave.
+
+#### Arguments
+* `bpm` - the tempo value as number of beats (quarter notes) per minute
+
+#### Output
+* a command map
