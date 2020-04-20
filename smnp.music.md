@@ -55,7 +55,7 @@ println(range(@d5, @a5, "chromatic") == [@d#5, @f#5, @g#5]);                    
 
 ## transpose
 ```php
-transpose(value: int, ...notes: <note, int, string>)
+transpose(value: int, ...notes: <note, int, map<string><>>)
 transpose(value: int, notes: list<note, int, map<string><>>)
 ```
 Transposes provided notes by given value which is a number of semitones. Integers and maps are ignored.
