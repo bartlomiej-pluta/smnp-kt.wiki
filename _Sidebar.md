@@ -25,6 +25,7 @@ Modules and standard library:
 * [[smnp.collection]]
 * [[smnp.text]]
 * [[smnp.music]]
+* [[smnp.music.command]]
 * [[smnp.music.tools]]
 * [[smnp.audio.mic]]
 * [[smnp.audio.midi]]
