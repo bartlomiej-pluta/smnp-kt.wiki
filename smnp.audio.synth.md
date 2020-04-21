@@ -123,6 +123,7 @@ Compiles a given notes to wave, which is represented by list of integers with va
 | overtones | list<float> | A list of magnitudes of index-determined overtones. | `[1.0, 0.7, 0.5, 0.3]`
 | tuning | `float` | A base frequency for _A4_ sound | 440.0
 | envelope | `map<string><>` | A config map that determines wave's envelope with respective parameters | `{ name -> "adsr", p1 -> 0.1, p2 -> 0.3, p3 -> 0.8, s -> 0.8 }`
+| velocity | `float` | The velocity of sounds in range between `0.0` and `1.0` | `1.0`
 
 * `notes` - a list of items intended for compilation to wave. Strings are not supported, however, because of compatibility with  [[smnp.audio.midi]] module are accepted and simply ignored.
 
