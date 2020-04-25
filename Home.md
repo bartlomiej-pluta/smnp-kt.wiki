@@ -31,7 +31,7 @@ println("Hello, world!"); # Hello, world!
 ### Play some music
 Following example shows the note literals as well as the staff syntax
 used to produce a polyphonic melody of _Prząśniczka_ - a Polish song composed by Stanisław Moniuszko.
-The staffs are being consumed by `midi` function from `smnp.audio.midi` module which
+The staffs are being consumed by [[smnp.audio.midi#midi]] function from [[smnp.audio.midi]] module which
 puts the notes on your system's MIDI engine and eventually plays the song.
 ```php
 import smnp.io;
