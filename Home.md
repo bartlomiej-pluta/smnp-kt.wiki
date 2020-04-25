@@ -30,9 +30,11 @@ println("Hello, world!"); # Hello, world!
 
 ## Play some music
 ```php
+import smnp.io;
 import smnp.audio.midi;
 
-# S. Moniuszko - Prząśniczka
+println("Prząśniczka");
+println("by S. Moniuszko");
 
 S = $ 4/4 @a:4d @a:8 @c5 @d5         | @e5:2 @a @a  | @f5:2 @e5 @d5       | @e5:2d @e5 |
           @e5:4d @h:8 @e5 @h         | @c5:2 @a @c5 | @e5:2 @h @h         | @c5:2d @e5 |
