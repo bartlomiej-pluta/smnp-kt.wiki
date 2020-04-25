@@ -17,9 +17,9 @@ $ java -Dsmnp.modulesDir=~/.smnp/modules -jar ~/.smnp/app.jar examples/adeste.mu
 ```
 
 # Getting started
-Take a look at the following examples. Feel free to dive into `examples/` directory to find more examples.
+Take a look at the following examples. Feel also free to dive into `examples/` directory to find more examples.
 
-## Hello, world!
+### Hello, world!
 The must-be program of each programming language. 
 The _SMNP_ implementation would look something like this:
 ```php
@@ -28,7 +28,11 @@ import smnp.io;
 println("Hello, world!"); # Hello, world!
 ```
 
-## Play some music
+### Play some music
+Following example shows the note literals as well as the staff syntax
+used to produce a polyphonic melody of _Prząśniczka_ - a Polish song composed by Stanisław Moniuszko.
+The staffs are being consumed by `midi` function from `smnp.audio.midi` module which
+puts the notes on your system's MIDI engine and eventually plays the song.
 ```php
 import smnp.io;
 import smnp.audio.midi;
