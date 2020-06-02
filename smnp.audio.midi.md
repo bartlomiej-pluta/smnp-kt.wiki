@@ -22,7 +22,7 @@ Compare following notes' durations:
 | G, eighth       | `@g:8`              | `@g:4`
 | A, sixteenth    | `@a:16`             | `@a:2`
 | H, thirty-second| `@h:32`             | `@h:1`
-| C, sixty-fourth | `@c:64`             | not available
+| C, sixty-fourth | `@c:64`             | not available (resolution is to low)
 
 # Functions
 ## midi
