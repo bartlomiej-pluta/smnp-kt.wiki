@@ -146,7 +146,7 @@ synth(wave: list<int>)                                          #1
 synth(config: map<string><>, notes: ...list<note, int, map<string><>>) #2
 synth(...notes: list<note, int, string>)                        #3
 ```
-Synthesises produced wave (`#1`) or calls internaly '[smnp.audio.synth#wave]] function and then synthesises it (`#2`, `#3`).
+Synthesises produced wave (`#1`) or calls internally [[smnp.audio.synth#wave]] function and then synthesises it (`#2`, `#3`).
 
 #### Arguments
 * `wave` - a wave in the form of lists of integers with values between 0 and 255 (one byte)
@@ -164,7 +164,7 @@ synth(wave);
 adsr(p1: float = 0.1, p2: float = 0.3, p3: float = 0.8, s: float = 0.8)
 ```
 Produces ADSR (_Attack-Decay-Sustain-Release_) wave envelope of given parameters. In fact, it produces a config map
-that is parsed by [smnp.audio.synth#wave]] function. Find out more on [[smnp.audio.synth#adsr]].
+that is parsed by [[smnp.audio.synth#wave]] function. Find out more on [[smnp.audio.synth#adsr]].
 
 #### Arguments
 * `p1` - (values between 0.0 and 1.0) the end point of _Attack_ 
